@@ -137,7 +137,7 @@ export function getAffiliateProvider(id: ProviderId): AffiliateProvider {
 
 /** Per-person processing surcharge (EUR) shown at checkout / applied when we take payment on-site. */
 export const BOOKING_PROCESSING_FEE_PER_PERSON_EUR = Number(
-  process.env.NEXT_PUBLIC_BOOKING_PROCESSING_FEE_PER_PERSON_EUR ?? "10"
+  process.env.NEXT_PUBLIC_BOOKING_PROCESSING_FEE_PER_PERSON_EUR || "10"
 );
 
 export function calculateProcessingFee(guests = 1): number {
