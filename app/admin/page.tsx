@@ -1,8 +1,11 @@
-import { MousePointerClick, TrendingUp, Wallet, CreditCard, Clock } from "lucide-react";
+import Link from "next/link";
+import { MousePointerClick, TrendingUp, Wallet, CreditCard, Clock, Star } from "lucide-react";
 
 import { getAdminStats } from "@/lib/admin-stats";
+import { prisma } from "@/lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -18,12 +21,26 @@ const PROVIDER_LABELS: Record<string, string> = {
 export default async function AdminDashboardPage() {
   const stats = await getAdminStats(30);
   const maxDayClicks = Math.max(1, ...stats.byDay.map((d) => d.clicks));
+  const pendingReviews = await prisma.review.count({ where: { approved: false } });
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">Click analytics</h1>
-        <p className="text-muted-foreground">Affiliate click performance over the last 30 days.</p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold">Click analytics</h1>
+          <p className="text-muted-foreground">Affiliate click performance over the last 30 days.</p>
+        </div>
+        <Button asChild variant="outline" className="gap-2">
+          <Link href="/admin/reviews">
+            <Star className="h-4 w-4" />
+            Reviews
+            {pendingReviews > 0 && (
+              <Badge variant="accent" className="ml-1">
+                {pendingReviews} pending
+              </Badge>
+            )}
+          </Link>
+        </Button>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

@@ -26,6 +26,7 @@ const FOOTER_LINKS = [
     links: [
       { href: "/account", label: "My account" },
       { href: "/login", label: "Log in" },
+      { href: "/reviews/new", label: "Leave a review" },
     ],
   },
 ];

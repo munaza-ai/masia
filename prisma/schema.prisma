@@ -29,6 +29,7 @@ model User {
   sessions     Session[]
   savedSearches SavedSearch[]
   clicks       Click[]
+  reviews      Review[]
 
   @@map("users")
 }
@@ -160,4 +161,28 @@ model Click {
   @@index([category])
   @@index([createdAt])
   @@map("clicks")
+}
+
+// ─── Customer reviews ────────────────────────────────────────────────────
+// Real submissions only. Nothing is shown publicly until an admin approves
+// it - see /admin/reviews. No review is ever pre-seeded or fabricated.
+
+model Review {
+  id          String   @id @default(cuid())
+  name        String
+  email       String?
+  rating      Int // 1-5
+  comment     String   @db.Text
+  destinationSlug String?
+  approved    Boolean  @default(false)
+  userId      String?
+  ip          String?
+  createdAt   DateTime @default(now())
+  approvedAt  DateTime?
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([approved])
+  @@index([createdAt])
+  @@map("reviews")
 }

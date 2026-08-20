@@ -47,3 +47,13 @@ export const savedSearchSchema = z.object({
   checkOut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   guests: z.coerce.number().int().min(1).max(16).default(1),
 });
+
+export const reviewSchema = z.object({
+  name: z.string().trim().min(1).max(80),
+  email: z.string().trim().email().max(200).optional().or(z.literal("")),
+  rating: z.coerce.number().int().min(1).max(5),
+  comment: z.string().trim().min(10).max(1000),
+  destinationSlug: z.string().trim().max(100).optional(),
+});
+
+export type ReviewInput = z.infer<typeof reviewSchema>;
