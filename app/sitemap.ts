@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { destinations } from "@/lib/mock-data/destinations";
 import { deals } from "@/lib/mock-data/deals";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [

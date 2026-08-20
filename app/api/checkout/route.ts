@@ -7,7 +7,7 @@ import { trackClickSchema } from "@/lib/validations";
 import { recordClick } from "@/lib/click-tracking";
 import { isStripeConfigured, stripe } from "@/lib/stripe";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 /**
  * Starts a booking: logs the click, then either sends the user to Stripe
